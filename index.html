@@ -88,7 +88,7 @@ const T=[
 // 센서를 달 때마다 여기에 한 줄씩 추가: 화장실(층+자리) -> 채널 번호와 칸 번호
 // 자리: a = 4반 옆(5층은 미술실), b = 9반 옆(5층은 여름마루), c = 홈베이스 옆, s = 6층
 const SENSOR={'2a':{ch:3629439,field:1}};
-const EVERY=30;        // 몇 초마다 새로 읽을지
+const EVERY=10;        // 몇 초마다 새로 읽을지
 const OLD=24*60;       // 이 시간(분)보다 오래된 값은 "모름"으로 표시
 // github.io 주소에서는 진짜 값, 그 밖이나 주소 끝에 ?demo를 붙이면 예시 값
 const LIVE=(/\.github\.io$/.test(location.hostname)||/[?&]live/.test(location.search))&&!/[?&]demo/.test(location.search);
