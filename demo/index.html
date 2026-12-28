@@ -75,13 +75,24 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .act{display:flex;gap:8px}.act button{border:0;border-radius:12px;min-height:50px;font-weight:700;padding:0 16px}#lb{flex:1;background:var(--no);color:#fff;font-size:18px}#lb.fill{background:var(--yes)}#l0{background:var(--stage)}#l0:disabled{opacity:.45;cursor:default}
 .lab small{color:var(--sub);font-size:13px}
 @media(min-width:900px){.app{grid-template-columns:minmax(0,1fr) 380px}.app header{grid-column:1/-1}.lab{gap:16px;padding:24px;border-left:1px solid var(--line)}.lab svg{max-height:none}.lab h2{font-size:24px}#lr{font-size:18px}}
-@media(max-width:600px){.zoom{display:none!important}}
-@media(max-width:899px){.app{grid-template-rows:auto minmax(0,1fr) auto}.lab{border-top:1px solid var(--line);gap:5px;padding-top:10px}.lab svg{height:min(19vh,150px)}}
+@media(max-width:600px),(max-width:899px) and (max-height:480px){.zoom{display:none!important}}
+.app{position:relative}.app .rail{position:absolute;top:88px}
+/* 휴대폰: 층 버튼을 지도 밖 한 줄로 빼고, 체험 칸을 낮춘다 */
+@media(max-width:899px){.app{grid-template-rows:auto auto minmax(150px,1fr) auto;height:auto;min-height:100vh;min-height:100svh}@supports(height:100svh){.app{height:100svh;min-height:480px}}
+header{order:0;padding:8px 12px}#cls{min-height:44px}.sw{padding:3px}.sw button{min-height:40px}
+.app .rail{order:1;position:static;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:0 10px 8px;border-radius:0;box-shadow:none}.rail button{min-width:0;min-height:46px;padding:0 2px;flex-direction:column;justify-content:center;gap:3px;line-height:1.15}.rail span{margin:0}.rail i{width:7px;height:7px}
+.stage{order:2}#mini{inset:10px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}#mini b{left:12px;top:5px;font-size:16px}
+#dock{bottom:8px;padding:4px;border-radius:13px}#dock:not(:has(.to)),#dock .no,#dock p{display:none}#dock button{min-height:36px;padding:0 11px;font-size:14px;border-radius:9px}#dock .to::before{content:"가까운 곳 ";font-weight:400}#dock .x{width:32px;padding:0}
+#tags .sign button{min-height:25px;font-size:13px;padding:0 8px}#tags .sign .no{min-height:28px;font-size:14px}
+.lab{order:3;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--line);gap:4px 10px;padding:8px 14px max(10px,env(safe-area-inset-bottom));align-items:baseline}.lab>*{grid-column:1/-1}.lab h2{grid-column:1;grid-row:1;font-size:17px}.lab small{grid-column:2;grid-row:1;text-align:right;font-size:12px}
+.lab svg{height:min(15vh,118px)}#lr{font-size:15px;min-height:2.7em}#lr b{font-size:19px}.act button{min-height:46px}}
+@media(max-width:899px) and (max-height:480px) and (orientation:landscape){.app{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto minmax(0,1fr);height:100vh;height:100dvh;min-height:0}header{grid-column:1;grid-row:1;padding:5px 10px}.app .rail{grid-column:1;grid-row:2;padding-bottom:5px}.rail button{min-height:38px}.stage{grid-column:1;grid-row:3}.lab{grid-column:2;grid-row:1/-1;border-top:0;border-left:1px solid var(--line);align-content:center}.lab svg{height:min(32vh,120px)}#mini{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="app"><header><h1>S.O.S</h1><span class="demo">체험용</span>
 <button id="cls" aria-expanded="false" aria-controls="pick">내 반</button>
 <div class="sw" role="group" aria-label="보기 방식"><button id="v2" aria-pressed="false">2D</button><button id="v3" aria-pressed="true">3D</button></div></header>
-<div class="stage" id="stage"><canvas id="gl" tabindex="0" aria-label="학교 건물 3D"></canvas><svg id="wires"></svg><div id="tags"></div><svg id="map" viewBox="0 0 1500 1090" role="group" aria-label="층 지도" hidden></svg><div id="pick" role="dialog" aria-label="내 반 고르기" hidden></div><div id="mini"></div><div id="dock" aria-live="polite"></div><div class="zoom"><button id="zh" aria-label="옮기기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button><button id="zi" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zr" aria-label="처음 위치로"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="rail" id="rail" role="group" aria-label="층"></div></div>
+<div class="stage" id="stage"><canvas id="gl" tabindex="0" aria-label="학교 건물 3D"></canvas><svg id="wires"></svg><div id="tags"></div><svg id="map" viewBox="0 0 1500 1090" role="group" aria-label="층 지도" hidden></svg><div id="pick" role="dialog" aria-label="내 반 고르기" hidden></div><div id="mini"></div><div id="dock" aria-live="polite"></div><div class="zoom"><button id="zh" aria-label="옮기기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button><button id="zi" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zr" aria-label="처음 위치로"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
+<div class="rail" id="rail" role="group" aria-label="층"></div>
 <section class="lab" aria-label="비치대 속 센서">
 <h2 id="ln"></h2>
 <svg id="ls" viewBox="0 0 620 250" role="img" aria-labelledby="lr">
@@ -96,7 +107,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 </svg>
 <p id="lr" aria-live="polite"></p>
 <div class="act"><button id="lb"></button><button id="l0">처음으로</button></div>
-<small>화면으로만 해 보는 체험이에요. 실제 화장실 상태가 아니에요.</small>
+<small>체험용이라 실제 상태가 아니에요.</small>
 </section>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -363,7 +374,7 @@ function make3d(){
   const t=Math.tan(C.fov*Math.PI/360),fit=Math.max((cur?(W/Hh<1.15?(cur===6?640:890):cur===6?900:1190):960)/(t*C.aspect),(cur?(W/Hh<1.15?900:cur===6?560:680):720)/t)*cam.z,sp=Math.sin(cam.p);
   unit=2*fit*t/Hh;C.position.set(cam.x+Math.sin(cam.a)*sp*fit,cam.y+Math.cos(cam.p)*fit,cam.d+Math.cos(cam.a)*sp*fit);C.lookAt(cam.x,cam.y,cam.d);C.updateMatrixWorld();GL.render(S,C);
   const wl=[];if(cur)for(const n of signs)n.e.hidden=true;else{const b=signs.map(n=>{v.set(n.x,n.y,n.z).project(C);n.e.hidden=false;const w=n.w??=n.e.offsetWidth,h=n.h??=n.e.offsetHeight,px=(v.x+1)/2*W,py=(1-v.y)/2*Hh;return{n,w,h,px,py,x:px-w/2,y:Math.max(8,py-h-22)}}).filter(q=>{const ok=q.px>-10&&q.px<W+10&&q.py>0&&q.py<Hh+60&&v.z<1;q.n.e.hidden=!ok;return ok}).sort((a,b)=>a.px-b.px);
-   const rl=$('rail'),rw=rl.offsetWidth+20,rh=rl.offsetHeight+16;for(let k=0;k<60;k++){b.forEach((q,i)=>{for(let j=i+1;j<b.length;j++){const o=b[j],hit=q.x+q.w+6-o.x;if(hit>0&&o.x+o.w>q.x&&q.y<o.y+o.h+6&&o.y<q.y+q.h+6){q.x-=hit/2;o.x+=hit/2}}q.x=Math.max(q.y<rh?rw:8,Math.min(W-q.w-(q.y<175&&W>600?74:8),q.x))})}
+   const rl=$('rail'),on=getComputedStyle(rl).position==='absolute',rw=rl.offsetWidth+20,rh=on?rl.offsetHeight+16:0;for(let k=0;k<60;k++){b.forEach((q,i)=>{for(let j=i+1;j<b.length;j++){const o=b[j],hit=q.x+q.w+6-o.x;if(hit>0&&o.x+o.w>q.x&&q.y<o.y+o.h+6&&o.y<q.y+q.h+6){q.x-=hit/2;o.x+=hit/2}}q.x=Math.max(q.y<rh?rw:8,Math.min(W-q.w-(q.y<175&&W>600?74:8),q.x))})}
    for(const q of b){q.n.e.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;wl.push([q.px,q.py,q.x+q.w/2,q.y+q.h-4])}}
   const used=[];for(const a of tag){let show=cur&&a.f===cur&&st[cur-1].o<.5;if(show){const s=st[a.f-1];v.set(a.x+s.x,s.y+(a.t&&cur?a.y*.6:a.y),a.z+s.z).project(C);
     a.e.hidden=false;const w=a.w??=a.e.offsetWidth,h=a.h??=a.e.offsetHeight,px=(v.x+1)/2*W,py=(1-v.y)/2*Hh,x=px-w/2,y=a.via?py+9:py-(a.t?h+24:h/2);if(a.t&&!a.via)wl.push([px,py,px,py-20]);
